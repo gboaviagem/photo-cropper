@@ -1,0 +1,37 @@
+[project]
+name = "photo-cropper"
+version = "0.1.0"
+description = "A Python tool to crop and compress photos to meet specific requirements: JPEG format, ≤240 KB, 600x600 pixels, square aspect ratio"
+readme = "README.md"
+authors = [
+    { name = "gboaviagem", email = "guilherme.boaviagem@gmail.com" }
+]
+requires-python = ">=3.9"
+dependencies = [
+    "pillow>=10.0.0",
+    "click>=8.0.0",
+    "typing-extensions>=4.0.0"
+]
+
+[project.scripts]
+photo-cropper = "photo_cropper:main"
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.0.0",
+    "flake8>=6.0.0"
+]
+
+[tool.black]
+line-length = 88
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503"]
+
+[build-system]
+requires = ["uv_build>=0.8.13,<0.9.0"]
+build-backend = "uv_build"
